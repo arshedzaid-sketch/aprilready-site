@@ -1,0 +1,456 @@
+<title>April Ready</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="claude:search" content="A one-page website for April Ready, a UK business selling plain-English kits for Making Tax Digital for Income Tax. It has a working two-minute scope check, a chart of the four quarterly update deadlines, kit and add-on products, a Practice Pack for accountants, and an FAQ. Dark green and cream design with a lime accent.">
+<meta name="description" content="Plain-English kits for sole traders, landlords and practices preparing for Making Tax Digital for Income Tax.">
+<meta property="og:title" content="April Ready">
+<meta property="og:description" content="Plain-English kits for Making Tax Digital. Check if you are in scope for April 2027.">
+<meta property="og:image" content="assets/og-image.png">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout concept: a calm, dated page. The deadlines are the design: a coral date on every section that has one,
+   and a bar chart that shows why each quarterly update is cumulative. */
+:root{
+  --bg:#FBF8F1; --surface:#FFFFFF; --surface-2:#F1EDE0; --pale:#EEF7D6;
+  --fg:#12372A; --fg-2:#33423B; --muted:#5C6B64; --line:#DDD8CB;
+  --accent:#12372A; --on-accent:#FBF8F1; --spring:#B8E05A;
+  --coral:#B53C20; --leaf:#2F7A22; --bar:#12372A;
+  --font:'Inter',system-ui,-apple-system,'Segoe UI',Arial,sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C241B; --surface:#12372A; --surface-2:#0F2D22; --pale:#17402F;
+    --fg:#FBF8F1; --fg-2:#D5DDD8; --muted:#A9B8B0; --line:#2C5445;
+    --accent:#B8E05A; --on-accent:#12372A; --coral:#FF8A6B; --leaf:#8CD36B; --bar:#B8E05A;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C241B; --surface:#12372A; --surface-2:#0F2D22; --pale:#17402F;
+  --fg:#FBF8F1; --fg-2:#D5DDD8; --muted:#A9B8B0; --line:#2C5445;
+  --accent:#B8E05A; --on-accent:#12372A; --coral:#FF8A6B; --leaf:#8CD36B; --bar:#B8E05A;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--fg);font-family:var(--font);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+h1,h2,h3{text-wrap:balance;margin:0}
+p{margin:0}
+.wrap{max-width:1120px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
+.eyebrow{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.logo-dark{display:none}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .logo-light{display:none}:root:not([data-theme="light"]) .logo-dark{display:block}}
+:root[data-theme="dark"] .logo-light{display:none}
+:root[data-theme="dark"] .logo-dark{display:block}
+.logo svg{display:block;height:40px;width:auto}
+:focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
+
+.preview{background:var(--fg);color:var(--bg);font-size:14px;text-align:center;padding:8px 16px}
+header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
+nav.main{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px;font-weight:500}
+nav.main a{text-decoration:none;color:var(--fg-2);padding:6px 0}
+nav.main a:hover{color:var(--fg);text-decoration:underline;text-underline-offset:4px}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 22px;border-radius:12px;font:inherit;font-weight:700;font-size:16px;text-decoration:none;border:2px solid var(--accent);cursor:pointer;background:var(--accent);color:var(--on-accent)}
+.btn:hover{filter:brightness(1.08)}
+.btn.ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.btn.small{min-height:44px;padding:10px 18px;font-size:15px}
+
+.hero{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:48px;align-items:center;padding-block:56px 72px}
+.hero h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;font-weight:800;letter-spacing:-.04em}
+.hero .lede{margin-top:22px;font-size:clamp(18px,2.2vw,21px);line-height:1.55;color:var(--fg-2);max-width:34em}
+.hero .cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.hero .fine{margin-top:16px;font-size:14px;color:var(--muted)}
+.next{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px}
+.next .date{font-size:clamp(34px,5vw,52px);font-weight:800;letter-spacing:-.03em;line-height:1.05;color:var(--coral);margin-top:8px}
+.next .count{margin-top:6px;font-size:18px;color:var(--fg-2)}
+.next ul{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:10px;font-size:16px}
+.next li{display:flex;justify-content:space-between;gap:12px}
+.next li span:last-child{font-weight:600;color:var(--coral);white-space:nowrap}
+
+section.block{padding-block:64px;border-top:1px solid var(--line)}
+section.block h2{font-size:clamp(28px,4vw,42px);line-height:1.1;font-weight:800;letter-spacing:-.03em;margin-top:10px}
+section.block .intro{margin-top:14px;max-width:40em;color:var(--fg-2);font-size:18px}
+
+table.dates{width:100%;border-collapse:collapse;margin-top:28px;font-size:16px}
+table.dates th,table.dates td{text-align:left;padding:14px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+table.dates th{font-size:13px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+table.dates td.d{font-weight:700;color:var(--coral);white-space:nowrap}
+.scroll{overflow-x:auto}
+
+.checker{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:32px;align-items:start}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:28px}
+.field{display:grid;gap:6px;margin-bottom:18px}
+.field label{font-weight:600;font-size:16px}
+.field .hint{font-size:14px;color:var(--muted)}
+.field input{font:inherit;font-size:18px;padding:12px 14px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--fg);width:100%;min-height:48px}
+.field input:focus{border-color:var(--fg);outline:none}
+.err{color:var(--coral);font-size:15px;font-weight:600;margin-top:-6px;margin-bottom:12px}
+.result{border-radius:22px;padding:28px;background:var(--pale);min-height:200px}
+.result h3{font-size:24px;line-height:1.2;font-weight:800;letter-spacing:-.02em}
+.result p{margin-top:12px;color:var(--fg-2)}
+.result .tag{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--accent);color:var(--on-accent);margin-bottom:14px}
+.result ul{margin:12px 0 0;padding-left:20px;color:var(--fg-2)}
+details{border-top:1px solid var(--line);padding-block:6px}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;font-size:18px;padding:14px 0;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-size:24px;line-height:1;color:var(--muted)}
+details[open] summary::after{content:"\2212"}
+details p{padding-bottom:16px;color:var(--fg-2);max-width:46em}
+.mini{margin-top:18px;font-size:15px}
+.mini summary{font-size:16px}
+.src{font-size:14px;color:var(--muted);margin-top:18px}
+.src a{color:var(--muted)}
+
+.chart{margin-top:32px;display:grid;gap:14px}
+.row{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:16px;align-items:center}
+.row .lab{font-size:15px;line-height:1.3}
+.row .lab b{display:block;font-size:16px}
+.row .lab span{color:var(--muted)}
+.track{position:relative;height:34px;background:var(--surface-2);border-radius:10px}
+.bar{position:absolute;left:0;top:0;height:100%;background:var(--bar);border-radius:10px 4px 4px 10px;opacity:.92}
+.send{position:absolute;top:50%;height:2px;background:var(--coral);transform:translateY(-50%)}
+.dot{position:absolute;top:50%;width:16px;height:16px;border-radius:50%;background:var(--coral);transform:translate(-50%,-50%);border:3px solid var(--bg)}
+.row .due{font-weight:700;color:var(--coral);font-size:16px;text-align:right}
+.axis{display:grid;grid-template-columns:150px minmax(0,1fr) 92px;gap:16px;font-size:13px;color:var(--muted)}
+.axis div{display:flex;justify-content:space-between}
+.legend{display:flex;gap:22px;flex-wrap:wrap;font-size:14px;color:var(--muted);margin-top:6px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;background:var(--bar);vertical-align:-2px;margin-right:6px}
+.legend i.c{background:var(--coral);border-radius:50%}
+
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px}
+.three .card h3{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.three .card p{margin-top:10px;color:var(--fg-2);font-size:16px}
+.three .card .n{font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--coral);margin-bottom:8px}
+
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:32px;align-items:stretch}
+.prod{display:flex;flex-direction:column;gap:12px}
+.prod h3{font-size:22px;font-weight:800;letter-spacing:-.02em}
+.prod .price{font-size:40px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.prod ul{margin:0;padding-left:20px;color:var(--fg-2);font-size:16px;display:grid;gap:6px;flex:1}
+.prod.hero-prod{background:var(--accent);color:var(--on-accent);border-color:var(--accent)}
+.prod.hero-prod ul,.prod.hero-prod p{color:var(--on-accent)}
+.prod.hero-prod .btn{background:var(--on-accent);color:var(--accent);border-color:var(--on-accent)}
+.addons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.addon{display:flex;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.addon h3{font-size:19px;font-weight:800}
+.addon p{font-size:15px;color:var(--fg-2);margin-top:4px;max-width:28em}
+.addon .price{font-size:28px;font-weight:800;letter-spacing:-.02em}
+
+.pp{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:32px;margin-top:32px;align-items:start}
+.pp ol{margin:0;padding-left:22px;display:grid;gap:8px;color:var(--fg-2)}
+.pp .price{font-size:48px;font-weight:800;letter-spacing:-.03em;line-height:1}
+
+footer{border-top:1px solid var(--line);padding-block:40px 56px;color:var(--muted);font-size:14px;line-height:1.65}
+footer .cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:32px}
+footer strong{color:var(--fg)}
+.sr{position:absolute;left:-9999px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:max(20px,env(safe-area-inset-bottom,0px));background:var(--fg);color:var(--bg);padding:14px 20px;border-radius:12px;font-size:15px;font-weight:600;max-width:min(92vw,460px);text-align:center;z-index:20;box-shadow:0 8px 30px rgba(0,0,0,.25)}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:32px;padding-block:36px 48px}
+  .checker,.pp,footer .cols{grid-template-columns:1fr}
+  .three,.products{grid-template-columns:1fr}
+  .addons{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  .row{grid-template-columns:1fr auto;gap:8px 12px}
+  .row .lab{grid-column:1 / 3}
+  .row .track{grid-column:1 / 2}
+  .row .due{grid-column:2 / 3}
+  .axis{grid-template-columns:1fr}
+  .axis div:first-child,.axis div:last-child{display:none}
+  nav.main a:not(.keep){display:none}
+  section.block{padding-block:44px}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+
+<div class="preview">Preview build. Checkout and email sign-up connect when the store goes live.</div>
+
+<div class="wrap">
+<header class="top">
+  <a class="logo" href="#top" aria-label="April Ready home">
+    <span class="logo-light"><svg role="img" aria-label="April Ready" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 128" width="648" height="128"><g transform="translate(0 8) scale(0.23)"><rect width="512" height="512" rx="112" fill="#12372A"/><path d="M112 398 L256 118 L400 398" fill="none" stroke="#FBF8F1" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M226 334 L248 356 L286 308" fill="none" stroke="#B8E05A" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M150.404296875 108.0H165.318359375L170.169921875 93.400390625H195.19140625L199.86328125 108.0H215.181640625L191.6875 41.06640625H173.8984375ZM173.8984375 82.349609375 176.189453125 75.431640625C178.345703125 68.603515625 180.412109375 61.775390625 182.837890625 53.46484375C185.21875 61.775390625 187.28515625 68.603515625 189.3515625 75.431640625L191.59765625 82.349609375Z M218.462734375 126.77734375H231.7146875V100.90234375H231.849453125C234.5896875 106.248046875 239.396328125 108.98828125 245.64046875 108.98828125C258.03890624999997 108.98828125 266.16976562499997 99.10546875 266.16976562499997 84.236328125C266.16976562499997 69.681640625 257.85921874999997 59.57421875 245.7303125 59.57421875C239.576015625 59.57421875 234.5896875 62.044921875 231.669765625 66.986328125H231.535V60.5625H218.462734375ZM242.22640625 98.20703125C235.533046875 98.20703125 231.08578125 92.7265625 231.08578125 84.236328125C231.08578125 75.791015625 235.533046875 70.265625 242.22640625 70.265625C248.650234375 70.265625 252.82796875 75.341796875 252.82796875 84.236328125C252.82796875 93.130859375 248.650234375 98.20703125 242.22640625 98.20703125Z M271.607109375 108.0H284.8590625V82.3046875C284.8590625 75.162109375 288.857109375 71.388671875 294.29265625 71.388671875C296.53875 71.388671875 299.009453125 71.568359375 299.997734375 71.61328125V60.337890625C298.919609375 60.29296875 297.616875 60.248046875 296.08953125 60.248046875C289.845390625 60.248046875 286.251640625 62.943359375 284.4996875 68.6484375H284.364921875V60.5625H271.607109375Z M304.087421875 108.0H317.339375V60.5625H304.087421875ZM310.6909375 54.587890625C315.048359375 54.587890625 318.2378125 51.578125 318.2378125 47.53515625C318.2378125 43.4921875 315.048359375 40.482421875 310.6909375 40.482421875C306.333515625 40.482421875 303.1440625 43.4921875 303.1440625 47.53515625C303.1440625 51.578125 306.333515625 54.587890625 310.6909375 54.587890625Z M338.09507812500004 41.06640625H324.84312500000004V108.0H338.09507812500004Z" fill="#12372A"/><path d=" M373.047890625 108.0H381.583046875V82.03515625H396.00296875C396.54203125 82.03515625 397.036171875 82.03515625 397.575234375 81.990234375L411.501015625 108.0H421.383828125L406.379921875 80.462890625C414.825234375 77.498046875 418.778359375 70.625 418.778359375 61.73046875C418.778359375 49.78125 411.590859375 41.06640625 395.958046875 41.06640625H373.047890625ZM381.583046875 74.443359375V48.568359375H395.508828125C406.1553125 48.568359375 410.288125 53.779296875 410.288125 61.73046875C410.288125 69.591796875 406.1553125 74.443359375 395.598671875 74.443359375Z M450.539921875 109.078125C460.82703125 109.078125 468.328984375 103.912109375 470.664921875 96.3203125L462.848515625 94.1640625C460.961796875 99.28515625 456.51453125 101.890625 450.58484375 101.890625C441.6903125 101.890625 435.5809375 96.140625 435.176640625 85.62890625H471.473515625V82.259765625C471.473515625 63.70703125 460.243046875 57.1484375 449.5965625 57.1484375C435.895390625 57.1484375 427.000859375 67.884765625 427.000859375 83.29296875C427.000859375 98.74609375 435.985234375 109.078125 450.539921875 109.078125ZM435.2215625 78.80078125C435.715703125 71.119140625 440.9715625 64.3359375 449.5965625 64.3359375C457.8621875 64.3359375 462.489140625 70.265625 463.2528125 78.80078125Z M495.28390625 109.16796875C503.774140625 109.16796875 508.4909375 104.720703125 510.19796875 101.171875H510.73703125V108.0H518.688203125V74.892578125C518.688203125 59.21484375 506.60421875 57.1484375 499.8659375 57.1484375C492.094453125 57.1484375 483.469453125 59.93359375 479.606171875 69.052734375L487.37765625 71.61328125C488.949921875 68.109375 492.858125 64.24609375 500.090546875 64.24609375C507.0534375 64.24609375 510.602265625 67.83984375 510.602265625 74.083984375V74.353515625C510.602265625 78.08203125 506.649140625 77.8125 497.7096875 78.935546875C488.410859375 80.103515625 478.168671875 82.21484375 478.168671875 93.71484375C478.168671875 103.59765625 485.76046875 109.16796875 495.28390625 109.16796875ZM496.676484375 102.025390625C490.656953125 102.025390625 486.29953125 99.330078125 486.29953125 94.119140625C486.29953125 88.4140625 491.465546875 86.52734375 497.3503125 85.763671875C500.449921875 85.359375 509.254609375 84.4609375 510.602265625 82.888671875V89.8515625C510.602265625 96.005859375 505.6159375 102.025390625 496.676484375 102.025390625Z M549.8657812499999 109.078125C559.4341406249999 109.078125 562.8032812499999 103.013671875 564.4653906249999 100.228515625H565.3638281249999V108.0H573.1802343749999V41.06640625H565.0942968749999V65.818359375H564.4653906249999C562.8032812499999 63.16796875 559.7036718749999 57.1484375 549.9107031249999 57.1484375C537.3774999999999 57.1484375 528.6177343749999 67.12109375 528.6177343749999 83.0234375C528.6177343749999 99.015625 537.3325781249999 109.078125 549.8657812499999 109.078125ZM551.0786718749999 101.845703125C541.6899999999999 101.845703125 536.8384374999999 93.490234375 536.8384374999999 82.93359375C536.8384374999999 72.51171875 541.5552343749999 64.380859375 551.0786718749999 64.380859375C560.3325781249999 64.380859375 565.1841406249999 71.837890625 565.1841406249999 82.93359375C565.1841406249999 94.119140625 560.1978124999999 101.845703125 551.0786718749999 101.845703125Z M584.7269531249999 126.193359375C585.5804687499999 126.59765625 587.7816406249999 127.13671875 590.6566406249999 127.13671875C597.7542968749999 127.13671875 602.6058593749999 123.498046875 605.6605468749999 115.501953125L627.7171874999999 57.77734375H618.9124999999999L608.1312499999999 87.560546875C606.5589843749999 91.91796875 605.3910156249999 96.275390625 604.2679687499999 100.453125C603.0999999999999 96.275390625 601.9769531249999 91.962890625 600.4046874999999 87.560546875L589.7132812499999 57.77734375H580.8636718749999L600.0453124999999 108.26953125L598.6078124999999 112.447265625C596.1371093749999 119.634765625 592.5882812499999 120.712890625 587.6468749999999 119.41015625L586.7933593749999 119.185546875Z" fill="#12372A"/></svg></span><span class="logo-dark"><svg role="img" aria-label="April Ready" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 648 128" width="648" height="128"><g transform="translate(0 8) scale(0.23)"><rect width="512" height="512" rx="112" fill="#FBF8F1"/><path d="M112 398 L256 118 L400 398" fill="none" stroke="#12372A" stroke-width="46" stroke-linecap="round" stroke-linejoin="round"/><path d="M226 334 L248 356 L286 308" fill="none" stroke="#2F7A22" stroke-width="34" stroke-linecap="round" stroke-linejoin="round"/></g><path d="M150.404296875 108.0H165.318359375L170.169921875 93.400390625H195.19140625L199.86328125 108.0H215.181640625L191.6875 41.06640625H173.8984375ZM173.8984375 82.349609375 176.189453125 75.431640625C178.345703125 68.603515625 180.412109375 61.775390625 182.837890625 53.46484375C185.21875 61.775390625 187.28515625 68.603515625 189.3515625 75.431640625L191.59765625 82.349609375Z M218.462734375 126.77734375H231.7146875V100.90234375H231.849453125C234.5896875 106.248046875 239.396328125 108.98828125 245.64046875 108.98828125C258.03890624999997 108.98828125 266.16976562499997 99.10546875 266.16976562499997 84.236328125C266.16976562499997 69.681640625 257.85921874999997 59.57421875 245.7303125 59.57421875C239.576015625 59.57421875 234.5896875 62.044921875 231.669765625 66.986328125H231.535V60.5625H218.462734375ZM242.22640625 98.20703125C235.533046875 98.20703125 231.08578125 92.7265625 231.08578125 84.236328125C231.08578125 75.791015625 235.533046875 70.265625 242.22640625 70.265625C248.650234375 70.265625 252.82796875 75.341796875 252.82796875 84.236328125C252.82796875 93.130859375 248.650234375 98.20703125 242.22640625 98.20703125Z M271.607109375 108.0H284.8590625V82.3046875C284.8590625 75.162109375 288.857109375 71.388671875 294.29265625 71.388671875C296.53875 71.388671875 299.009453125 71.568359375 299.997734375 71.61328125V60.337890625C298.919609375 60.29296875 297.616875 60.248046875 296.08953125 60.248046875C289.845390625 60.248046875 286.251640625 62.943359375 284.4996875 68.6484375H284.364921875V60.5625H271.607109375Z M304.087421875 108.0H317.339375V60.5625H304.087421875ZM310.6909375 54.587890625C315.048359375 54.587890625 318.2378125 51.578125 318.2378125 47.53515625C318.2378125 43.4921875 315.048359375 40.482421875 310.6909375 40.482421875C306.333515625 40.482421875 303.1440625 43.4921875 303.1440625 47.53515625C303.1440625 51.578125 306.333515625 54.587890625 310.6909375 54.587890625Z M338.09507812500004 41.06640625H324.84312500000004V108.0H338.09507812500004Z" fill="#FBF8F1"/><path d=" M373.047890625 108.0H381.583046875V82.03515625H396.00296875C396.54203125 82.03515625 397.036171875 82.03515625 397.575234375 81.990234375L411.501015625 108.0H421.383828125L406.379921875 80.462890625C414.825234375 77.498046875 418.778359375 70.625 418.778359375 61.73046875C418.778359375 49.78125 411.590859375 41.06640625 395.958046875 41.06640625H373.047890625ZM381.583046875 74.443359375V48.568359375H395.508828125C406.1553125 48.568359375 410.288125 53.779296875 410.288125 61.73046875C410.288125 69.591796875 406.1553125 74.443359375 395.598671875 74.443359375Z M450.539921875 109.078125C460.82703125 109.078125 468.328984375 103.912109375 470.664921875 96.3203125L462.848515625 94.1640625C460.961796875 99.28515625 456.51453125 101.890625 450.58484375 101.890625C441.6903125 101.890625 435.5809375 96.140625 435.176640625 85.62890625H471.473515625V82.259765625C471.473515625 63.70703125 460.243046875 57.1484375 449.5965625 57.1484375C435.895390625 57.1484375 427.000859375 67.884765625 427.000859375 83.29296875C427.000859375 98.74609375 435.985234375 109.078125 450.539921875 109.078125ZM435.2215625 78.80078125C435.715703125 71.119140625 440.9715625 64.3359375 449.5965625 64.3359375C457.8621875 64.3359375 462.489140625 70.265625 463.2528125 78.80078125Z M495.28390625 109.16796875C503.774140625 109.16796875 508.4909375 104.720703125 510.19796875 101.171875H510.73703125V108.0H518.688203125V74.892578125C518.688203125 59.21484375 506.60421875 57.1484375 499.8659375 57.1484375C492.094453125 57.1484375 483.469453125 59.93359375 479.606171875 69.052734375L487.37765625 71.61328125C488.949921875 68.109375 492.858125 64.24609375 500.090546875 64.24609375C507.0534375 64.24609375 510.602265625 67.83984375 510.602265625 74.083984375V74.353515625C510.602265625 78.08203125 506.649140625 77.8125 497.7096875 78.935546875C488.410859375 80.103515625 478.168671875 82.21484375 478.168671875 93.71484375C478.168671875 103.59765625 485.76046875 109.16796875 495.28390625 109.16796875ZM496.676484375 102.025390625C490.656953125 102.025390625 486.29953125 99.330078125 486.29953125 94.119140625C486.29953125 88.4140625 491.465546875 86.52734375 497.3503125 85.763671875C500.449921875 85.359375 509.254609375 84.4609375 510.602265625 82.888671875V89.8515625C510.602265625 96.005859375 505.6159375 102.025390625 496.676484375 102.025390625Z M549.8657812499999 109.078125C559.4341406249999 109.078125 562.8032812499999 103.013671875 564.4653906249999 100.228515625H565.3638281249999V108.0H573.1802343749999V41.06640625H565.0942968749999V65.818359375H564.4653906249999C562.8032812499999 63.16796875 559.7036718749999 57.1484375 549.9107031249999 57.1484375C537.3774999999999 57.1484375 528.6177343749999 67.12109375 528.6177343749999 83.0234375C528.6177343749999 99.015625 537.3325781249999 109.078125 549.8657812499999 109.078125ZM551.0786718749999 101.845703125C541.6899999999999 101.845703125 536.8384374999999 93.490234375 536.8384374999999 82.93359375C536.8384374999999 72.51171875 541.5552343749999 64.380859375 551.0786718749999 64.380859375C560.3325781249999 64.380859375 565.1841406249999 71.837890625 565.1841406249999 82.93359375C565.1841406249999 94.119140625 560.1978124999999 101.845703125 551.0786718749999 101.845703125Z M584.7269531249999 126.193359375C585.5804687499999 126.59765625 587.7816406249999 127.13671875 590.6566406249999 127.13671875C597.7542968749999 127.13671875 602.6058593749999 123.498046875 605.6605468749999 115.501953125L627.7171874999999 57.77734375H618.9124999999999L608.1312499999999 87.560546875C606.5589843749999 91.91796875 605.3910156249999 96.275390625 604.2679687499999 100.453125C603.0999999999999 96.275390625 601.9769531249999 91.962890625 600.4046874999999 87.560546875L589.7132812499999 57.77734375H580.8636718749999L600.0453124999999 108.26953125L598.6078124999999 112.447265625C596.1371093749999 119.634765625 592.5882812499999 120.712890625 587.6468749999999 119.41015625L586.7933593749999 119.185546875Z" fill="#FBF8F1"/></svg></span>
+  </a>
+  <nav class="main" aria-label="Main">
+    <a href="#scope" class="keep">Check your scope</a>
+    <a href="#updates">The four updates</a>
+    <a href="#kits">Kits</a>
+    <a href="#practices">For practices</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+</header>
+
+<main id="top">
+<section class="hero" aria-labelledby="h1">
+  <div>
+    <p class="eyebrow">Making Tax Digital for Income Tax</p>
+    <h1 id="h1" style="margin-top:14px">Ready for April 2027?</h1>
+    <p class="lede">Plain-English kits for sole traders and landlords who must use Making Tax Digital for Income Tax from 6 April 2027, and for the practices that look after them.</p>
+    <div class="cta">
+      <a class="btn" href="#scope">Check if you are in scope</a>
+      <a class="btn ghost" href="#kits">See the kits</a>
+    </div>
+    <p class="fine">The scope check takes two minutes. Information only, not tax advice.</p>
+  </div>
+  <aside class="next" aria-label="First update date">
+    <p class="eyebrow">Your first quarterly update</p>
+    <p class="date">7 August 2027</p>
+    <p class="count" id="countdown">&nbsp;</p>
+    <ul>
+      <li><span>Second update</span><span>7 Nov 2027</span></li>
+      <li><span>Third update</span><span>7 Feb 2028</span></li>
+      <li><span>Fourth update</span><span>7 May 2028</span></li>
+      <li><span>Tax return</span><span>31 Jan 2029</span></li>
+    </ul>
+  </aside>
+</section>
+
+<section class="block" id="who" aria-labelledby="who-h">
+  <p class="eyebrow">Who has to use it</p>
+  <h2 id="who-h">Three start dates, set by your income</h2>
+  <p class="intro">Qualifying income is your total income from self-employment and property, before expenses. HMRC checks it from your Self Assessment return.</p>
+  <div class="scroll"><table class="dates">
+    <thead><tr><th>Starts</th><th>Qualifying income over</th><th>Tested on the</th></tr></thead>
+    <tbody>
+      <tr><td class="d">6 April 2026</td><td>£50,000</td><td>2024 to 2025 tax year</td></tr>
+      <tr><td class="d">6 April 2027</td><td>£30,000</td><td>2025 to 2026 tax year</td></tr>
+      <tr><td class="d">6 April 2028</td><td>£20,000</td><td>2026 to 2027 tax year</td></tr>
+    </tbody>
+  </table></div>
+  <p class="src">Source: <a href="https://www.gov.uk/guidance/find-out-if-and-when-you-need-to-use-making-tax-digital-for-income-tax">GOV.UK, find out if and when you need to use Making Tax Digital for Income Tax</a>. Partnerships are not covered yet; GOV.UK says the timeline will follow.</p>
+</section>
+
+<section class="block" id="scope" aria-labelledby="scope-h">
+  <p class="eyebrow">Free scope check</p>
+  <h2 id="scope-h">Are you in the April 2027 group?</h2>
+  <p class="intro">Enter your 2025 to 2026 income before expenses. This tests the £30,000 line that decides who starts in April 2027.</p>
+  <div class="checker">
+    <form class="card" id="scope-form" novalidate>
+      <div class="field">
+        <label for="se">Self-employment income, 2025 to 2026</label>
+        <input id="se" name="se" type="text" inputmode="decimal" autocomplete="off" placeholder="£0">
+        <span class="hint">Your takings before expenses.</span>
+      </div>
+      <div class="field">
+        <label for="pr">UK property income, 2025 to 2026</label>
+        <input id="pr" name="pr" type="text" inputmode="decimal" autocomplete="off" placeholder="£0">
+        <span class="hint">Rent and other property income before expenses. Use your share if the property is jointly owned.</span>
+      </div>
+      <p class="err" id="scope-err" role="alert" hidden></p>
+      <button class="btn" type="submit">Check my scope</button>
+      <details class="mini">
+        <summary>What counts, and what does not</summary>
+        <p>Counts: income from self-employment and property, before expenses, and your share of jointly owned property. Does not count: employment through PAYE, your share of partnership profit, dividends, and pensions. Income that a partnership reports to you as personal self-employment or property income does count.</p>
+      </details>
+    </form>
+    <div class="result" id="scope-result" aria-live="polite">
+      <p class="tag">Waiting</p>
+      <h3>Your result appears here</h3>
+      <p>Enter your figures and press the button. Nothing you type leaves this page.</p>
+    </div>
+  </div>
+  <p class="src">This is information, not tax advice. HMRC works from the figure on your Self Assessment return, and some people are exempt. See <a href="https://www.gov.uk/guidance/find-out-if-you-can-get-an-exemption-from-making-tax-digital-for-income-tax">GOV.UK on exemptions</a>.</p>
+</section>
+
+<section class="block" id="updates" aria-labelledby="up-h">
+  <p class="eyebrow">How the four updates work</p>
+  <h2 id="up-h">Every update starts on 6 April</h2>
+  <p class="intro">Each quarterly update is cumulative. It covers everything from the start of the tax year to the end of its period, so a mistake in one quarter is corrected in the next update. HMRC receives totals for each category, not your receipts.</p>
+  <div class="chart" role="img" aria-label="Four bars, each starting on 6 April 2027 and ending at the end of its period: 5 July, 5 October, 5 January and 5 April. Each update is due about a month after its bar ends: 7 August, 7 November, 7 February and 7 May.">
+    <div class="row"><div class="lab"><b>First update</b><span>6 Apr to 5 Jul</span></div>
+      <div class="track"><div class="bar" style="width:22.67%"></div><div class="send" style="left:22.67%;width:8.31%"></div><div class="dot" style="left:30.98%"></div></div>
+      <div class="due">7 Aug 2027</div></div>
+    <div class="row"><div class="lab"><b>Second update</b><span>6 Apr to 5 Oct</span></div>
+      <div class="track"><div class="bar" style="width:45.84%"></div><div class="send" style="left:45.84%;width:8.31%"></div><div class="dot" style="left:54.16%"></div></div>
+      <div class="due">7 Nov 2027</div></div>
+    <div class="row"><div class="lab"><b>Third update</b><span>6 Apr to 5 Jan</span></div>
+      <div class="track"><div class="bar" style="width:69.02%"></div><div class="send" style="left:69.02%;width:8.31%"></div><div class="dot" style="left:77.33%"></div></div>
+      <div class="due">7 Feb 2028</div></div>
+    <div class="row"><div class="lab"><b>Fourth update</b><span>6 Apr to 5 Apr</span></div>
+      <div class="track"><div class="bar" style="width:91.94%"></div><div class="send" style="left:91.94%;width:8.06%"></div><div class="dot" style="left:100.00%"></div></div>
+      <div class="due">7 May 2028</div></div>
+    <div class="axis" aria-hidden="true"><div></div><div><span>6 Apr 2027</span><span>7 May 2028</span></div><div></div></div>
+    <div class="legend"><span><i></i>Period covered</span><span><i class="c"></i>Deadline to send</span></div>
+  </div>
+  <p class="src">Standard periods shown. If your accounting period is 1 April to 31 March, calendar periods apply and the deadlines are the same. Source: <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/send-quarterly-updates">GOV.UK, send quarterly updates</a>.</p>
+</section>
+
+<section class="block" id="need" aria-labelledby="need-h">
+  <p class="eyebrow">What you need</p>
+  <h2 id="need-h">Software, records, and five years of both</h2>
+  <div class="three">
+    <div class="card"><p class="n">One</p><h3>Compatible software</h3><p>HMRC does not provide software. If you keep your records in a spreadsheet, you also need bridging software to send updates and your tax return. HMRC's software finder lists recognised products.</p></div>
+    <div class="card"><p class="n">Two</p><h3>Digital records</h3><p>Each record holds an amount, a date and a category. Sole traders under £90,000 turnover only need to mark each item as income or expense. Residential landlords also flag restricted finance costs.</p></div>
+    <div class="card"><p class="n">Three</p><h3>Five years of records</h3><p>Keep your digital records for at least five years after the 31 January deadline for the tax year they cover.</p></div>
+  </div>
+  <p class="src">Sources: <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/using-making-tax-digital-for-income-tax-for-the-first-time">first-time guide</a> and <a href="https://www.gov.uk/guidance/use-making-tax-digital-for-income-tax/create-digital-records">create digital records</a> on GOV.UK.</p>
+</section>
+
+<section class="block" id="kits" aria-labelledby="kits-h">
+  <p class="eyebrow">The kits</p>
+  <h2 id="kits-h">Records, dates and a guide you can follow</h2>
+  <p class="intro">Each kit holds the spreadsheet that totals every quarter for you, a calendar file with your deadlines, and a plain-English guide with GOV.UK links under every section.</p>
+  <div class="products">
+    <div class="card prod">
+      <h3>Sole Trader Kit</h3>
+      <p class="price">£14</p>
+      <ul>
+        <li>Records spreadsheet with cumulative quarter totals</li>
+        <li>Checks that flag missing dates, amounts and categories</li>
+        <li>Deadline calendar file for 2027 to 2028</li>
+        <li>Plain-English guide with a worked example</li>
+      </ul>
+      <button type="button" class="btn small buy">Buy the Sole Trader Kit</button>
+    </div>
+    <div class="card prod hero-prod">
+      <h3>Complete Kit</h3>
+      <p class="price">£29</p>
+      <ul>
+        <li>Both editions, for people with both kinds of income</li>
+        <li>Sole trader and landlord spreadsheets</li>
+        <li>Both guides and one deadline calendar</li>
+        <li>Saves £4 on buying them separately</li>
+      </ul>
+      <button type="button" class="btn small buy">Buy the Complete Kit</button>
+    </div>
+    <div class="card prod">
+      <h3>Landlord Kit</h3>
+      <p class="price">£19</p>
+      <ul>
+        <li>Property income and expense categories</li>
+        <li>Restricted finance cost flag on every expense</li>
+        <li>Deadline calendar file for 2027 to 2028</li>
+        <li>Guide that covers joint ownership shares</li>
+      </ul>
+      <button type="button" class="btn small buy">Buy the Landlord Kit</button>
+    </div>
+  </div>
+  <div class="addons">
+    <div class="card addon"><div><h3>Mileage and Home Costs Add-on</h3><p>Trip log and home-working hours, with the GOV.UK flat rates in a table you can edit.</p></div><div><p class="price" style="margin:0 0 8px">£6</p><button type="button" class="btn ghost small buy">Add to a kit</button></div></div>
+    <div class="card addon"><div><h3>Final Declaration Checklist</h3><p>A two-page check of your records, updates and deadlines before 31 January.</p></div><div><p class="price" style="margin:0 0 8px">£7</p><button type="button" class="btn ghost small buy">Get the checklist</button></div></div>
+  </div>
+  <p class="src">Not affiliated with or endorsed by HMRC or GOV.UK. Guides are written from GOV.UK guidance as at December 2026.</p>
+</section>
+
+<section class="block" id="practices" aria-labelledby="pp-h">
+  <p class="eyebrow">For accountants and bookkeepers</p>
+  <h2 id="pp-h">The Practice Pack</h2>
+  <p class="intro">Your clients in the April 2027 group are asking the same questions. Send them the same clear answers, in your own name.</p>
+  <div class="pp">
+    <div class="card">
+      <p class="price">£99</p>
+      <p style="margin-top:10px;color:var(--fg-2)">Nine editable Word files. Fill in your practice name once, then send.</p>
+      <p style="margin-top:18px"><button type="button" class="btn buy">Buy the Practice Pack</button></p>
+      <p class="src">A licence to use the files with your own clients. No resale. Not legal advice and not reviewed by a solicitor.</p>
+    </div>
+    <ol>
+      <li>Read-me with every placeholder listed</li>
+      <li>Client letter: are you in scope?</li>
+      <li>Five-email client series</li>
+      <li>Client onboarding checklist</li>
+      <li>Scope checker worksheet</li>
+      <li>Quarterly reminder calendar, 2027 to 2028</li>
+      <li>One-page client FAQ</li>
+      <li>Engagement letter prompts</li>
+      <li>Licence and terms</li>
+    </ol>
+  </div>
+</section>
+
+<section class="block" id="faq" aria-labelledby="faq-h">
+  <p class="eyebrow">Questions</p>
+  <h2 id="faq-h" style="margin-bottom:24px">Plain answers</h2>
+  <details><summary>Is this tax advice?</summary><p>No. It is general information based on GOV.UK guidance. It is the same for everyone and does not take your circumstances into account. For advice on your own tax, ask a qualified adviser.</p></details>
+  <details><summary>Is April Ready connected to HMRC?</summary><p>No. April Ready is an independent sole trader business. We are not affiliated with or endorsed by HMRC or GOV.UK, and we do not claim that any product is HMRC approved.</p></details>
+  <details><summary>Which software do I need?</summary><p>HMRC does not provide software. HMRC's software finder lists recognised products, and spreadsheets need bridging software to send updates. We do not recommend a product, and we do not say a kit works with a named one. Check your software's requirements before you buy.</p></details>
+  <details><summary>I earn under £30,000. Do I need this?</summary><p>On 2025 to 2026 figures, income of £30,000 or less means you are not in the April 2027 group. The next test is £20,000 on your 2026 to 2027 income, which would bring you in from April 2028. GOV.UK lists qualifying income of £20,000 or less as an automatic exemption. Rules can change, so check GOV.UK.</p></details>
+  <details><summary>What do the kits not cover?</summary><p>Foreign property, partnerships, and advice on your own tax. The guides say so and point to GOV.UK for the rest.</p></details>
+  <details><summary>Will the kits still work for April 2028?</summary><p>The spreadsheet takes a tax-year start date in its settings, so you can reuse it. We revise the guides when GOV.UK changes the rules.</p></details>
+</section>
+</main>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" hidden>Checkout connects when the store goes live. This is a preview.</div>
+
+<footer>
+  <div class="wrap cols">
+    <div>
+      <strong>April Ready</strong><br>
+      April Ready is a trading name of [Owner full name], sole trader.<br>
+      [Business address, added at launch]<br>
+      Email: hello@aprilready.co.uk
+    </div>
+    <div>
+      Information only, not tax or legal advice, and not affiliated with or endorsed by HMRC or GOV.UK. Rules change: check GOV.UK for the current position.<br>
+      Privacy notice and terms: drafts pending review. Preview 1, December 2026.
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  /* Countdown to the first update */
+  var el=document.getElementById('countdown');
+  if(el){
+    var now=new Date(); var t=new Date(2027,7,7);
+    var d=Math.ceil((t-now)/86400000);
+    el.textContent = d>1 ? d+' days from today' : (d===1 ? 'Tomorrow' : (d===0 ? 'Today' : 'The first date has passed'));
+  }
+  /* Preview-only buy buttons */
+  var toast=document.getElementById('toast'), tt;
+  document.querySelectorAll('button.buy').forEach(function(b){
+    b.addEventListener('click',function(){
+      toast.hidden=false; clearTimeout(tt); tt=setTimeout(function(){toast.hidden=true;},3500);
+    });
+  });
+  /* Scope check */
+  var form=document.getElementById('scope-form');
+  var out=document.getElementById('scope-result');
+  var err=document.getElementById('scope-err');
+  function num(v){
+    var s=String(v||'').replace(/[£,\s]/g,'');
+    if(s==='') return 0;
+    if(!/^\d+(\.\d+)?$/.test(s)) return NaN;
+    return parseFloat(s);
+  }
+  function gbp(n){return '£'+Math.round(n).toLocaleString('en-GB');}
+  function show(tag,title,paras,list){
+    var h='<p class="tag">'+tag+'</p><h3>'+title+'</h3>';
+    paras.forEach(function(p){h+='<p>'+p+'</p>';});
+    if(list){h+='<ul>'+list.map(function(i){return '<li>'+i+'</li>';}).join('')+'</ul>';}
+    out.innerHTML=h;
+  }
+  if(form){
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      var se=num(form.se.value), pr=num(form.pr.value);
+      if(isNaN(se)||isNaN(pr)){
+        err.textContent='Use numbers only, for example 32000.'; err.hidden=false; return;
+      }
+      err.hidden=true;
+      var total=se+pr;
+      var near=Math.abs(total-30000)<=3000;
+      var nearNote=near ? 'You are within £3,000 of the line, so the exact figure on your Self Assessment return matters. HMRC works from that return.' : '';
+      if(total>30000){
+        show('Over £30,000','On these figures, you are in the April 2027 group',
+          ['Your qualifying income of '+gbp(total)+' is over £30,000. People over that line for 2025 to 2026 must use Making Tax Digital for Income Tax from 6 April 2027. If your 2024 to 2025 income was over £50,000, you would already have started on 6 April 2026.', nearNote],
+          ['First quarterly update: 7 August 2027','Then 7 November 2027, 7 February 2028 and 7 May 2028','Tax return for 2027 to 2028: 31 January 2029','Possible exemptions: check GOV.UK']);
+      } else if(total>20000){
+        show('Between £20,000 and £30,000','Not in the April 2027 group on these figures',
+          ['Your qualifying income of '+gbp(total)+' is at or under £30,000, so the April 2027 start does not apply on this figure. The next test is £20,000 on your 2026 to 2027 income, which would bring people in from 6 April 2028. You are over that line on this figure, so watch your 2026 to 2027 total.', nearNote],
+          ['What counts is the figure on your Self Assessment return','Dates can change: check GOV.UK']);
+      } else {
+        show('At or under £20,000','Under every current threshold on these figures',
+          ['Your qualifying income of '+gbp(total)+' is at or under £20,000. GOV.UK lists qualifying income of £20,000 or less as an automatic exemption. Thresholds can change, so check GOV.UK now and then.'],
+          ['What counts is the figure on your Self Assessment return']);
+      }
+    });
+  }
+})();
+</script>
