@@ -7,7 +7,7 @@ cd "$(dirname "$0")/.."
 [ -z "$(git status --porcelain)" ] || { echo "Commit or stash your changes first."; exit 2; }
 bash scripts/prelaunch-check.sh || { echo "Not promoting."; exit 1; }
 git fetch origin live
-git checkout live
+git checkout -B live origin/live
 git checkout main -- index.html assets
 git commit -m "Publish site from main" || echo "Nothing new to publish."
 git push origin live
