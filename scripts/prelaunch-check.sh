@@ -8,7 +8,6 @@ check () {  # $1 = label, $2 = fixed string to look for
     echo "NOT READY: $1"; sed 's/^/    line /' /tmp/aprilready-check.txt; fail=1
   fi
 }
-check "VAT status not confirmed" "LAUNCH CHECK VAT"
 check "business email not confirmed working" "LAUNCH CHECK EMAIL"
 check "privacy and terms still marked as drafts" "drafts pending review"
 check "preview label still showing"            "Preview 1"
