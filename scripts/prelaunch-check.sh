@@ -12,6 +12,7 @@ check "business email not confirmed working" "LAUNCH CHECK EMAIL"
 check "privacy and terms still marked as drafts" "drafts pending review"
 check "preview label still showing"            "Preview 1"
 check "preview toast text still present"       "This is a preview"
+check "preview banner still showing"           'class="preview"'
 check "buy buttons not yet linked to the shop" 'type="button" class="btn small buy"'
 check "practice pack button not yet linked"    'type="button" class="btn buy"'
 if [ $fail -eq 0 ]; then echo "READY: no launch blockers found in index.html"; else echo; echo "Fix the items above before the site goes live."; fi
