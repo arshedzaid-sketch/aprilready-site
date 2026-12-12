@@ -55,7 +55,6 @@ p{margin:0}
 .logo svg{display:block;height:40px;width:auto}
 :focus-visible{outline:3px solid var(--coral);outline-offset:3px;border-radius:6px}
 
-.preview{background:var(--fg);color:var(--bg);font-size:14px;text-align:center;padding:8px 16px}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px;flex-wrap:wrap}
 nav.main{display:flex;gap:6px 22px;flex-wrap:wrap;font-size:15px;font-weight:500}
 nav.main a{text-decoration:none;color:var(--fg-2);padding:6px 0}
@@ -179,7 +178,6 @@ footer strong{color:var(--fg)}
 </head>
 <body>
 
-<div class="preview">Preview build. Checkout and email sign-up connect when the store goes live.</div>
 
 <div class="wrap">
 <header class="top">
@@ -315,7 +313,7 @@ footer strong{color:var(--fg)}
         <li>Deadline calendar file for 2027 to 2028</li>
         <li>Plain-English guide with a worked example</li>
       </ul>
-      <button type="button" class="btn small buy">Buy the Sole Trader Kit</button>
+      <p class="soon"><strong>On sale soon</strong></p>
     </div>
     <div class="card prod hero-prod">
       <h3>Complete Kit</h3>
@@ -326,7 +324,7 @@ footer strong{color:var(--fg)}
         <li>Both guides and one deadline calendar</li>
         <li>Saves £4 on buying them separately</li>
       </ul>
-      <button type="button" class="btn small buy">Buy the Complete Kit</button>
+      <p class="soon"><strong>On sale soon</strong></p>
     </div>
     <div class="card prod">
       <h3>Landlord Kit</h3>
@@ -337,12 +335,12 @@ footer strong{color:var(--fg)}
         <li>Deadline calendar file for 2027 to 2028</li>
         <li>Guide that covers joint ownership shares</li>
       </ul>
-      <button type="button" class="btn small buy">Buy the Landlord Kit</button>
+      <p class="soon"><strong>On sale soon</strong></p>
     </div>
   </div>
   <div class="addons">
-    <div class="card addon"><div><h3>Mileage and Home Costs Add-on</h3><p>Trip log and home-working hours, with the GOV.UK flat rates in a table you can edit.</p></div><div><p class="price" style="margin:0 0 8px">£6</p><button type="button" class="btn ghost small buy">Add to a kit</button></div></div>
-    <div class="card addon"><div><h3>Final Declaration Checklist</h3><p>A two-page check of your records, updates and deadlines before 31 January.</p></div><div><p class="price" style="margin:0 0 8px">£7</p><button type="button" class="btn ghost small buy">Get the checklist</button></div></div>
+    <div class="card addon"><div><h3>Mileage and Home Costs Add-on</h3><p>Trip log and home-working hours, with the GOV.UK flat rates in a table you can edit.</p></div><div><p class="price" style="margin:0 0 8px">£6</p><p class="soon"><strong>On sale soon</strong></p></div></div>
+    <div class="card addon"><div><h3>Final Declaration Checklist</h3><p>A two-page check of your records, updates and deadlines before 31 January.</p></div><div><p class="price" style="margin:0 0 8px">£7</p><p class="soon"><strong>On sale soon</strong></p></div></div>
   </div>
   <p class="src">Not affiliated with or endorsed by HMRC or GOV.UK. Guides are written from GOV.UK guidance as at December 2026.</p>
 </section>
@@ -355,7 +353,7 @@ footer strong{color:var(--fg)}
     <div class="card">
       <p class="price">£99</p>
       <p style="margin-top:10px;color:var(--fg-2)">Nine editable Word files. Fill in your practice name once, then send.</p>
-      <p style="margin-top:18px"><button type="button" class="btn buy">Buy the Practice Pack</button></p>
+      <p style="margin-top:18px"><p class="soon"><strong>On sale soon</strong></p></p>
       <p class="src">A licence to use the files with your own clients. No resale. Not legal advice and not reviewed by a solicitor.</p>
     </div>
     <ol>
@@ -382,10 +380,22 @@ footer strong{color:var(--fg)}
   <details><summary>What do the kits not cover?</summary><p>Foreign property, partnerships, and advice on your own tax. The guides say so and point to GOV.UK for the rest.</p></details>
   <details><summary>Will the kits still work for April 2028?</summary><p>The spreadsheet takes a tax-year start date in its settings, so you can reuse it. We revise the guides when GOV.UK changes the rules.</p></details>
 </section>
+<section class="block" id="privacy" aria-labelledby="privacy-h">
+  <p class="eyebrow">Your data</p>
+  <h2 id="privacy-h" style="margin-bottom:24px">Privacy notice</h2>
+  <details><summary>Read the privacy notice</summary>
+  <p>Zazia Property Management Ltd, trading as April Ready, is the controller of your personal data. Company number NI691703, Oakmont House, 2 Queens Road, Lisburn, BT27 4TZ. Email hello@aprilready.co.uk.</p>
+  <p><strong>Scope check.</strong> The figures you type stay in your browser. They are not sent to us or stored.</p>
+  <p><strong>Cookies.</strong> We do not set cookies or use analytics on this site.</p>
+  <p><strong>Services that see your visit.</strong> GitHub hosts this site and Google supplies the typeface. Each receives technical details such as your IP address, and may process them outside the UK under their own privacy terms. We rely on our legitimate interest in running a secure, readable website.</p>
+  <p><strong>If you email us.</strong> We use your name, address and message to reply, on the basis of our legitimate interest in answering you. Our email provider holds them for us. We delete them within 12 months unless the law requires us to keep them.</p>
+  <p><strong>Your rights.</strong> You can ask to see, correct or delete your data, or object to our use of it. Email us. You can also complain to the Information Commissioner's Office at ico.org.uk.</p>
+  <p>Last updated 12 December 2026.</p>
+  </details>
+</section>
 </main>
 </div>
 
-<div class="toast" id="toast" role="status" aria-live="polite" hidden>Checkout connects when the store goes live. This is a preview.</div>
 
 <footer>
   <div class="wrap cols">
@@ -399,7 +409,7 @@ footer strong{color:var(--fg)}
     </div>
     <div>
       Information only, not tax or legal advice, and not affiliated with or endorsed by HMRC or GOV.UK. Rules change: check GOV.UK for the current position.<br>
-      Privacy notice and terms: drafts pending review. Preview 1, December 2026.
+      <a href="#privacy">Privacy notice</a>. Kits are not on sale yet.
     </div>
   </div>
 </footer>
@@ -413,13 +423,6 @@ footer strong{color:var(--fg)}
     var d=Math.ceil((t-now)/86400000);
     el.textContent = d>1 ? d+' days from today' : (d===1 ? 'Tomorrow' : (d===0 ? 'Today' : 'The first date has passed'));
   }
-  /* Preview-only buy buttons */
-  var toast=document.getElementById('toast'), tt;
-  document.querySelectorAll('button.buy').forEach(function(b){
-    b.addEventListener('click',function(){
-      toast.hidden=false; clearTimeout(tt); tt=setTimeout(function(){toast.hidden=true;},3500);
-    });
-  });
   /* Scope check */
   var form=document.getElementById('scope-form');
   var out=document.getElementById('scope-result');
